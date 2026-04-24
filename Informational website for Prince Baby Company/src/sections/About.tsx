@@ -2,8 +2,11 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Award, Shield, Truck, Heart } from 'lucide-react';
+import { useAboutStore } from '@/hooks/useDashboardStore';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const featureIcons = [Award, Shield, Truck, Heart];
 
 const features = [
   {
@@ -33,6 +36,7 @@ export default function About() {
   const imageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const featuresRef = useRef<HTMLDivElement>(null);
+  const { about } = useAboutStore();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -105,7 +109,7 @@ export default function About() {
           <div ref={imageRef} className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-[#E84B8A]/20">
               <div className="aspect-[4/3] relative flex items-center justify-center overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&q=80&w=1200" alt="Prince Baby" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={about.image} alt="Prince Baby" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-10" />
 
               </div>
@@ -134,56 +138,51 @@ export default function About() {
               className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-gray-100 mb-6 leading-tight"
               style={{ fontFamily: 'Fredoka, sans-serif' }}
             >
-              قصة{' '}
-              <span className="text-[#E84B8A]">برنس بيبي</span>
+              {about.title}{' '}
+              <span className="text-[#E84B8A]">{about.highlightedWord}</span>
             </h2>
 
-            <p className="text-lg text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
-              تأسست شركة برنس بيبي لصناعة الحفاظات والفوط الصحية والمناديل عام 2011م، وبدأت عملية الإنتاج عام 2012م في ضواحي العاصمة صنعاء مديرية همدان.
-            </p>
-
-            <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
-              كان الهدف الرئيسي من المشروع هو تلبية احتياجات المجتمع من منتجات وطنية ذات جودة عالمية، ورفد الاقتصاد الوطني من خلال إيجاد فرص عمل للعمالة الوطنية المبدعة. ونحن نلتزم بالتطوير المستمر كركيزة أساسية لضمان أفضل حماية وراحة لأطفالكم.
-            </p>
+            {about.paragraphs.map((p, i) => (
+              <p key={i} className="text-lg text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                {p}
+              </p>
+            ))}
 
             <div className="flex flex-wrap gap-4">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl px-6 py-4 shadow-md">
-                <div className="text-3xl font-bold text-[#E84B8A] mb-1">11+</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">سنة من الريادة</div>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl px-6 py-4 shadow-md">
-                <div className="text-3xl font-bold text-[#8BD7EF] mb-1">20</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">منتجاً وطنياً</div>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl px-6 py-4 shadow-md">
-                <div className="text-3xl font-bold text-[#C4E0A3] mb-1">11</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">ميزة للمنتج</div>
-              </div>
+              {about.stats.map((stat, i) => (
+                <div key={i} className="bg-white dark:bg-gray-800 rounded-2xl px-6 py-4 shadow-md">
+                  <div className="text-3xl font-bold mb-1" style={{ color: stat.color }}>{stat.value}</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
         {/* Features */}
         <div ref={featuresRef} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="feature-card bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group"
-            >
-              <div className="w-14 h-14 rounded-xl bg-[#E84B8A]/10 flex items-center justify-center mb-4 group-hover:bg-[#E84B8A] transition-colors duration-300">
-                <feature.icon className="w-7 h-7 text-[#E84B8A] group-hover:text-white transition-colors duration-300" />
-              </div>
-              <h3
-                className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2"
-                style={{ fontFamily: 'Fredoka, sans-serif' }}
+          {about.features.map((feature, index) => {
+              const FeatureIcon = featureIcons[index % featureIcons.length];
+              return (
+              <div
+                key={index}
+                className="feature-card bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group"
               >
-                {feature.title}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                {feature.description}
-              </p>
-            </div>
-          ))}
+                <div className="w-14 h-14 rounded-xl bg-[#E84B8A]/10 flex items-center justify-center mb-4 group-hover:bg-[#E84B8A] transition-colors duration-300">
+                  <FeatureIcon className="w-7 h-7 text-[#E84B8A] group-hover:text-white transition-colors duration-300" />
+                </div>
+                <h3
+                  className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2"
+                  style={{ fontFamily: 'Fredoka, sans-serif' }}
+                >
+                  {feature.title}
+                </h3>
+                <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
+              );
+            })}
         </div>
       </div>
     </section>

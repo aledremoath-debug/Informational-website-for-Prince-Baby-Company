@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from 'lucide-react';
 import { toast } from 'sonner';
+import { useMessageStore } from '@/hooks/useDashboardStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,6 +42,7 @@ export default function Contact() {
   const formRef = useRef<HTMLDivElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { addMessage } = useMessageStore();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -108,6 +110,7 @@ export default function Contact() {
       toast.error('يرجى ملء جميع الحقول');
       return;
     }
+    addMessage({ name: formData.name, email: formData.email, message: formData.message });
     setIsSubmitted(true);
     toast.success('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً');
     setFormData({ name: '', email: '', message: '' });

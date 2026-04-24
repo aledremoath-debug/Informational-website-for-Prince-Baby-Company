@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun, Languages, ShoppingCart } from 'lucide-react';
+import { Menu, X, Moon, Sun, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -32,11 +32,6 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const toggleLanguage = () => {
-    const nextLang = i18n.language === 'ar' ? 'en' : 'ar';
-    i18n.changeLanguage(nextLang);
-  };
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
@@ -97,15 +92,6 @@ export default function Header() {
                   {totalItems > 9 ? '9+' : totalItems}
                 </span>
               )}
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleLanguage}
-              className="rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
-              title={i18n.language === 'ar' ? 'English' : 'العربية'}
-            >
-              <Languages className="w-5 h-5" />
             </Button>
             <Button
               variant="ghost"
@@ -171,14 +157,6 @@ export default function Header() {
               </Link>
             ))}
             <div className="flex items-center justify-between gap-4 mt-2 px-2">
-              <Button
-                variant="outline"
-                onClick={toggleLanguage}
-                className="flex-1 rounded-xl flex items-center gap-2 justify-center"
-              >
-                <Languages className="w-4 h-4" />
-                {i18n.language === 'ar' ? 'English' : 'العربية'}
-              </Button>
               <Button
                 variant="outline"
                 onClick={toggleTheme}
